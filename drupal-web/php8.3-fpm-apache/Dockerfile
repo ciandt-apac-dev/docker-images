@@ -57,6 +57,11 @@ ENV APACHE_ENVVARS $APACHE_CONFDIR/envvars
 
 RUN set -eux; \
 	apt-get install -y --no-install-recommends apache2; \
+# CVE-2026-119618 (mod_http2 heap corruption / RCE): fail the build unless apache2
+# is the fixed version or newer (Debian bookworm-security 2.4.71-1~deb12u1, which
+# ships the upstream 2.4.71 fix). Rebuild picks up the patched package from apt.
+	dpkg --compare-versions "$(dpkg-query -W -f='${Version}' apache2)" ge "2.4.71-1~deb12u1" \
+		|| { echo "apache2 is vulnerable to CVE-2026-119618 (need >= 2.4.71-1~deb12u1)"; exit 1; }; \
 	\
 # generically convert lines like
 #   export APACHE_RUN_USER=www-data
