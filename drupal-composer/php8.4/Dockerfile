@@ -1,4 +1,4 @@
-FROM php:8.4.28-cli-alpine
+FROM php:8.4.29-cli-alpine
 
 LABEL maintainer="jason@ciandt.com"
 
