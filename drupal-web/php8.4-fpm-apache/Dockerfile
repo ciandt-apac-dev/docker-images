@@ -118,13 +118,13 @@ ENV PHP_CFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_
 ENV PHP_CPPFLAGS="$PHP_CFLAGS"
 ENV PHP_LDFLAGS="-Wl,-O1 -pie"
 
-# 8.4 release keys. 9D7F99A0 (Calvin Buckley) signs 8.4.27 and is not published
+# 8.4 release keys. 9D7F99A0 (Calvin Buckley) signs 8.4.29 and is not published
 # on keys.openpgp.org; fetch the armored keys over HTTPS instead.
 ENV GPG_KEYS="AFD8691FDAEDF03BDF6E460563F15A9B715376CA 9D7F99A0CB8F05C8A6958D6256A97AF7600A39A6 0616E93D95AF471243E26761770426E17EBBB3DD"
 
-ENV PHP_VERSION=8.4.27
-ENV PHP_URL="https://www.php.net/distributions/php-8.4.27.tar.xz" PHP_ASC_URL="https://www.php.net/distributions/php-8.4.27.tar.xz.asc"
-ENV PHP_SHA256="dcf93923b0e38e0d5252b25b796520b5a47761a08b3488b6d0b5d1115764d3f0"
+ENV PHP_VERSION=8.4.29
+ENV PHP_URL="https://www.php.net/distributions/php-8.4.29.tar.xz" PHP_ASC_URL="https://www.php.net/distributions/php-8.4.29.tar.xz.asc"
+ENV PHP_SHA256="f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47"
 
 RUN set -eux; \
 	\
